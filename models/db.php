@@ -1,5 +1,5 @@
 <?php
-session_start();
+require_once(dirname(__DIR__) . "/includes/session.php");
 
 class db {
     private $servername;
@@ -38,6 +38,12 @@ class db {
         return $stmt;
     }
 
+    public function getRow($sql, $params = []) {
+        $stmt = $this->getData($sql, $params);
+        $row = $stmt->fetch(PDO::FETCH_ASSOC);
+        return $row ?: null;
+    }
+
     public function getJSON($sql, $params = []) {
         $stmt = $this->getData($sql, $params);
         return json_encode([
@@ -53,6 +59,10 @@ class db {
             "status"       => "success",
             "rowsAffected" => $stmt->rowCount()
         ];
+    }
+
+    public function lastInsertId() {
+        return (int) $this->pdo->lastInsertId();
     }
 }
 ?>

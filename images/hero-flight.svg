@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-label="Airport terminal overlooking departing aircraft">
+  <defs>
+    <linearGradient id="sky" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#8bd3ff"/>
+      <stop offset=".45" stop-color="#dff3ff"/>
+      <stop offset=".78" stop-color="#ffe0a6"/>
+      <stop offset="1" stop-color="#ffb37a"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" x2="1">
+      <stop offset="0" stop-color="#17324a" stop-opacity=".78"/>
+      <stop offset=".5" stop-color="#1d5971" stop-opacity=".28"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity=".1"/>
+    </linearGradient>
+    <linearGradient id="floor" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#f7fbfd"/>
+      <stop offset="1" stop-color="#d7e3e6"/>
+    </linearGradient>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+  </defs>
+  <rect width="1600" height="900" fill="url(#sky)"/>
+  <circle cx="1240" cy="210" r="92" fill="#fff2ba" opacity=".95"/>
+  <path d="M0 530 C230 455 370 505 550 450 C770 380 970 455 1180 390 C1340 340 1490 365 1600 330 L1600 900 L0 900 Z" fill="#e8f4f8" opacity=".72"/>
+  <path d="M0 615 C245 560 445 605 670 540 C900 474 1120 560 1600 470 L1600 900 L0 900 Z" fill="#bdd5df" opacity=".65"/>
+  <g opacity=".95">
+    <path d="M930 466 L1195 417 C1227 411 1260 417 1288 435 L1380 494 C1389 500 1387 514 1377 518 L1349 528 C1319 539 1287 540 1257 532 L1163 507 L1003 555 C979 562 953 560 930 550 L846 512 C833 506 835 487 849 484 L897 475 C908 473 919 470 930 466Z" fill="#ffffff"/>
+    <path d="M1065 471 L1229 441 C1250 437 1273 442 1291 454 L1348 491 L1280 495 L1136 492 Z" fill="#dcecf2"/>
+    <path d="M976 526 L925 623 L982 610 L1070 520 Z" fill="#ffffff"/>
+    <path d="M1176 491 L1235 579 L1288 572 L1230 505 Z" fill="#f4fbff"/>
+    <path d="M848 505 L768 550 L842 555 L921 517 Z" fill="#f7fbff"/>
+  </g>
+  <g opacity=".8" filter="url(#soft)">
+    <ellipse cx="1130" cy="680" rx="360" ry="42" fill="#3a5e69" opacity=".28"/>
+  </g>
+  <path d="M0 712 L1600 650 L1600 900 L0 900 Z" fill="url(#floor)"/>
+  <path d="M0 742 L1600 684" stroke="#ffffff" stroke-width="12" opacity=".7"/>
+  <path d="M0 846 L1600 782" stroke="#9eb7bf" stroke-width="2" opacity=".65"/>
+  <g fill="none" stroke="#ffffff" stroke-opacity=".42" stroke-width="2">
+    <path d="M135 0 L94 900"/>
+    <path d="M372 0 L320 900"/>
+    <path d="M611 0 L558 900"/>
+    <path d="M858 0 L795 900"/>
+    <path d="M1110 0 L1030 900"/>
+    <path d="M1360 0 L1266 900"/>
+    <path d="M0 196 L1600 112"/>
+    <path d="M0 382 L1600 292"/>
+    <path d="M0 570 L1600 470"/>
+  </g>
+  <rect width="1600" height="900" fill="url(#glass)"/>
+  <rect width="760" height="900" fill="#061722" opacity=".28"/>
+</svg>

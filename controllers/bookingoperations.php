@@ -4,12 +4,27 @@ header("Content-Type: application/json");
 
 $booking = new booking();
 
+if (isset($_POST['createbooking'])) {
+    try {
+        echo json_encode($booking->createbooking($_POST));
+    } catch (Throwable $error) {
+        http_response_code(400);
+        echo json_encode([
+            "status" => "error",
+            "message" => $error->getMessage()
+        ]);
+    }
+    exit;
+}
+
 if (isset($_POST['savebooking'])) {
     echo json_encode(["success" => $booking->savebooking(
         $_POST['bookingid'] ?? 0,
+        $_POST['passengerid'] ?? 0,
         $_POST['flightid'] ?? 0,
-        $_POST['bookingdate'] ?? "",
-        $_POST['paymentid'] ?? 0
+        $_POST['paymentmethodid'] ?? 0,
+        $_POST['totalamount'] ?? 0,
+        $_POST['status'] ?? "Pending"
     )]);
     exit;
 }

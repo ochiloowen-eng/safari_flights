@@ -8,9 +8,11 @@ if (isset($_POST['saveflight'])) {
     echo json_encode(["success" => $flight->saveflight(
         $_POST['flightid'] ?? 0,
         $_POST['airlineid'] ?? 0,
-        $_POST['flightno'] ?? "",
-        $_POST['departure'] ?? "",
-        $_POST['arrival'] ?? ""
+        $_POST['departureairportid'] ?? 0,
+        $_POST['arrivalairportid'] ?? 0,
+        $_POST['departuretime'] ?? "",
+        $_POST['arrivaltime'] ?? "",
+        $_POST['price'] ?? 0
     )]);
     exit;
 }

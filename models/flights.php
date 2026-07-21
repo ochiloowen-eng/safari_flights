@@ -1,48 +1,59 @@
 <?php
-include 'db.php';
-$db = new db();
-
-header('Content-Type: application/json');
-
-if ($_SERVER['REQUEST_METHOD'] === 'GET') {
-    echo $db->getJSON("CALL sp_Flight_Get()");
-}
-
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $data = json_decode(file_get_contents("php://input"), true);
-    $db->execute("CALL sp_Flight_Add(:airlineid, :flightno, :dep, :dest, :deptime, :duration, :airportid)", [
-        ':airlineid' => $data['airlineid'],
-        ':flightno' => $data['flightno'],
-        ':dep' => $data['departurecity'],
-        ':dest' => $data['destinationcity'],
-        ':deptime' => $data['departuretime'],
-        ':duration' => $data['duration'],
-        ':airportid' => $data['departureairportid']
-    ]);
-    echo json_encode(["status" => "success"]);
-}
-?>
-<?php
 require_once("db.php");
 
 class flight {
     private $db;
-    public function __construct() { $this->db = new db(); }
 
-    public function saveflight($id, $airlineid, $flightno, $departure, $arrival) {
-        return $this->db->execute("CALL sp_saveflight(?, ?, ?, ?, ?)", [$id, $airlineid, $flightno, $departure, $arrival]);
+    public function __construct() {
+        $this->db = new db();
+    }
+
+    public function saveflight($id, $airlineid, $departureairportid, $arrivalairportid, $departuretime, $arrivaltime, $price) {
+        if ((int) $id === 0) {
+            return $this->db->execute(
+                "INSERT INTO flights(airlineid, departureairportid, arrivalairportid, departuretime, arrivaltime, price)
+                 VALUES(?, ?, ?, ?, ?, ?)",
+                [$airlineid, $departureairportid, $arrivalairportid, $departuretime, $arrivaltime, $price]
+            );
+        }
+
+        return $this->db->execute(
+            "UPDATE flights
+             SET airlineid = ?, departureairportid = ?, arrivalairportid = ?, departuretime = ?, arrivaltime = ?, price = ?
+             WHERE flightid = ?",
+            [$airlineid, $departureairportid, $arrivalairportid, $departuretime, $arrivaltime, $price, $id]
+        );
     }
 
     public function getflights() {
-        return $this->db->getJSON("CALL sp_getflights()");
+        return $this->db->getJSON(
+            "SELECT f.*, a.airlinename,
+                    da.airportname AS departureairport, da.iatacode AS departurecode,
+                    aa.airportname AS arrivalairport, aa.iatacode AS arrivalcode
+             FROM flights f
+             LEFT JOIN airlines a ON f.airlineid = a.airlineid
+             LEFT JOIN airports da ON f.departureairportid = da.airportid
+             LEFT JOIN airports aa ON f.arrivalairportid = aa.airportid
+             ORDER BY f.departuretime DESC"
+        );
     }
 
     public function getflightdetails($id) {
-        return $this->db->getJSON("CALL sp_getflightdetails(?)", [$id]);
+        return $this->db->getJSON(
+            "SELECT f.*, a.airlinename,
+                    da.airportname AS departureairport, da.iatacode AS departurecode,
+                    aa.airportname AS arrivalairport, aa.iatacode AS arrivalcode
+             FROM flights f
+             LEFT JOIN airlines a ON f.airlineid = a.airlineid
+             LEFT JOIN airports da ON f.departureairportid = da.airportid
+             LEFT JOIN airports aa ON f.arrivalairportid = aa.airportid
+             WHERE f.flightid = ?",
+            [$id]
+        );
     }
 
     public function deleteflight($id) {
-        return $this->db->execute("CALL sp_deleteflight(?)", [$id]);
+        return $this->db->execute("DELETE FROM flights WHERE flightid = ?", [$id]);
     }
 }
 ?>
